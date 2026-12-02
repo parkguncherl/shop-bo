@@ -4,10 +4,7 @@ import type { UserRequestUpdate } from '@/generated';
 /** 계정 수정 요청 검증 스키마 */
 export const accountModSchema = (): z.ZodType<UserRequestUpdate, UserRequestUpdate> =>
   z.object({
-    loginId: z
-      .string({ error: 'ID(e-mail 또는 ID)을 입력하세요.' })
-      .min(1, 'ID(e-mail 또는 ID)을 입력하세요.')
-      .max(100, '100자 이내로 입력하세요.'),
+    loginId: z.string({ error: 'ID(e-mail 또는 ID)을 입력하세요.' }).min(1, 'ID(e-mail 또는 ID)을 입력하세요.').max(100, '100자 이내로 입력하세요.'),
     userNm: z.string({ error: '이름을 입력하세요.' }).min(1, '이름을 입력하세요.').max(30, '30자 이내로 입력하세요.'),
     phoneNo: z
       .string({ error: '휴대전화 번호를 입력하세요.' })

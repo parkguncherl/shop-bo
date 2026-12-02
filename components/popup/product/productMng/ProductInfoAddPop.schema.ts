@@ -57,8 +57,7 @@ export const productInfoAddSchema = (fabricOptional = false): z.ZodType<ProductI
         (v) => (v === null || v === undefined ? undefined : typeof v === 'string' && v.trim() !== '' ? Number(v.replace(/,/g, '')) : v),
         // yup: .typeError(숫자만).required(필수) 두 메시지를 구분한다
         z.number({
-          error: (iss) =>
-            iss.input === undefined ? '스큐 단위 할인율은 필수값입니다!' : '스큐 단위 할인율은 숫자만 입력 가능합니다.',
+          error: (iss) => (iss.input === undefined ? '스큐 단위 할인율은 필수값입니다!' : '스큐 단위 할인율은 숫자만 입력 가능합니다.'),
         }),
       ),
       sleepYn: z.string({ error: '휴면 여부는 필수값입니다!' }).min(1, '휴면 여부는 필수값입니다!'),

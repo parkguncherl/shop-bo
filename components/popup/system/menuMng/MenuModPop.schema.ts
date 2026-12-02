@@ -22,11 +22,7 @@ export const menuModSchema = (params: MenuSchemaParams): z.ZodType<MenuFormData,
       .refine((v) => v.length >= 2, codeLenMsg)
       .refine((v) => v.length <= (isTop ? 2 : 4), codeLenMsg)
       .refine((v) => v === v.toUpperCase(), '영문은 대문자만 입력 가능합니다.'),
-    menuNm: z
-      .string({ error: '이름을 입력하세요.' })
-      .min(1, '이름을 입력하세요.')
-      .min(2, '2~30자리로 입력하세요.')
-      .max(30, '2~30자리로 입력하세요.'),
+    menuNm: z.string({ error: '이름을 입력하세요.' }).min(1, '이름을 입력하세요.').min(2, '2~30자리로 입력하세요.').max(30, '2~30자리로 입력하세요.'),
     menuUri: z.string({ error: uriRequiredMsg }).min(1, uriRequiredMsg).max(100, '100자 이내로 입력하세요.'),
   }) as unknown as z.ZodType<MenuFormData, MenuFormData>;
 };
