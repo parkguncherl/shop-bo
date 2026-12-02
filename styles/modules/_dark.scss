@@ -139,16 +139,6 @@
       }
 
       // Ant Design Select 내부
-      .ant-select-selector {
-        background-color: var(--dark-surface-2) !important;
-        border-color: var(--dark-border) !important;
-        color: var(--dark-text) !important;
-      }
-      .ant-select-selection-item,
-      .ant-select-selection-placeholder {
-        color: var(--dark-text) !important;
-      }
-      .ant-select-arrow { color: var(--dark-text-muted) !important; }
     }
   }
 
@@ -180,18 +170,6 @@
   --ant-input-hover-bg: var(--dark-surface-2);
 
   // ── Ant Design Select ────────────────────────────────────
-  .ant-select-selector {
-    background: #252538 !important;
-    background-color: #252538 !important;
-    border-color: rgba(255,255,255,0.25) !important;
-    color: #d0d0e0 !important;
-  }
-  .ant-select-selection-item,
-  .ant-select-selection-placeholder,
-  .ant-select-selection-search-input {
-    color: #d0d0e0 !important;
-  }
-  .ant-select-arrow { color: #888899 !important; }
 
   // titleCategoryBox (menuMng 검색조건)
   .titleCategoryBox {
@@ -209,22 +187,6 @@
   }
 
   // Ant Design Select 드롭다운 팝업 (body에 포탈로 마운트됨)
-  .ant-select-dropdown {
-    background-color: var(--dark-surface-2) !important;
-    border: 1px solid var(--dark-border) !important;
-
-    .ant-select-item {
-      color: var(--dark-text) !important;
-      background-color: var(--dark-surface-2) !important;
-      &:hover, &.ant-select-item-option-active {
-        background-color: var(--background-hover-color) !important;
-      }
-      &.ant-select-item-option-selected {
-        background-color: #2d1b69 !important;
-        color: #a78bfa !important;
-      }
-    }
-  }
 
   // ── 제목 + 새로고침/즐겨찾기 버튼 ────────────────────────
   .titleBox, .tit_box, [class*="titleBox"] {
@@ -307,18 +269,8 @@
     }
 
     // single 모드에서 input, select, textarea 영역(여기서는 읽기 전용으로서 출력 영역)의 배경색으로 인한 스타일링 억제(부수 효과로 인한 스타일링 부조화 방지)
-    & .ant-select-single, & .ant-select-selection-search {
-      & input, & select, & textarea {
-        background-color: initial !important;
-      }
-    }
 
     // ant 'select' 수준에서 input, textarea 영역의 배경색으로 인한 스타일링 억제(부수 효과로 인한 스타일링 부조화 방지)
-    & .ant-select {
-      & input, & textarea {
-        background-color: initial !important;
-      }
-    }
   }
 
   // ── Title 새로고침 / 즐겨찾기 버튼 ──────────────────────
@@ -376,9 +328,6 @@
     dl > dt {
       color: var(--dark-text) !important;
     }
-    .ant-picker-input-placeholder::after {
-      background-color: var(--dark-surface-2) !important;
-    }
     .resultDate {
       background-color: var(--dark-surface-2) !important;
       color: var(--dark-text) !important;
@@ -397,99 +346,10 @@
   }
 
   // ── DatePicker 셀 텍스트 (SCSS color:#333 오버라이드) ──────
-  .ant-picker-dropdown {
-    .ant-picker-cell-inner span {
-      color: var(--dark-text-muted) !important;
-    }
-    .ant-picker-cell-in-view .ant-picker-cell-inner span {
-      color: var(--dark-text) !important;
-    }
-    .ant-picker-cell-inner.in-range-date span,
-    .ant-picker-cell-inner.start-date span,
-    .ant-picker-cell-inner.end-date span {
-      color: #fff !important;
-    }
-    .ant-picker-cell-inner.in-range-date {
-      background-color: rgba(91, 33, 182, 0.2) !important;
-      & span { color: var(--dark-text) !important; }
-    }
-    .ant-picker-cell-inner.start-date,
-    .ant-picker-cell-inner.end-date {
-      & span { color: #fff !important; }
-    }
-    // 헤더 year/month 버튼
-    .ant-picker-header-view .ant-picker-year-btn,
-    .ant-picker-header-view .ant-picker-month-btn,
-    .ant-picker-header-view .ant-picker-decade-btn {
-      color: var(--dark-text) !important;
-    }
-  }
 
   // ── DatePicker 주간 선택 row ──────────────────────────────
-  .ant-picker-dropdown .ant-picker-week-panel-row-selected td,
-  .ant-picker-dropdown .ant-picker-week-panel-row-selected:hover td {
-    background-color: rgba(91, 33, 182, 0.25) !important;
-    &::before { background-color: rgba(91, 33, 182, 0.25) !important; }
-  }
-  .ant-picker-dropdown .ant-picker-week-panel-row-selected td .ant-picker-cell-inner,
-  .ant-picker-dropdown .ant-picker-week-panel-row-selected:hover td .ant-picker-cell-inner {
-    background-color: transparent !important;
-    color: #d0d0e0 !important;
-  }
-  .ant-picker-dropdown .ant-picker-cell-selected .ant-picker-cell-inner,
-  .ant-picker-dropdown .ant-picker-cell-range-start .ant-picker-cell-inner,
-  .ant-picker-dropdown .ant-picker-cell-range-end .ant-picker-cell-inner,
-  .ant-picker-dropdown td.ant-picker-cell-range-start .ant-picker-cell-inner,
-  .ant-picker-dropdown td.ant-picker-cell-range-end .ant-picker-cell-inner,
-  .ant-picker-dropdown td.ant-picker-cell-selected .ant-picker-cell-inner,
-  .ant-picker-dropdown .ant-picker-week-panel-row-selected td .ant-picker-cell-selected .ant-picker-cell-inner,
-  .ant-picker-dropdown .ant-picker-week-panel .ant-picker-cell-selected .ant-picker-cell-inner,
-  .ant-picker-dropdown .ant-picker-week-panel .ant-picker-cell-range-start .ant-picker-cell-inner,
-  .ant-picker-dropdown .ant-picker-week-panel .ant-picker-cell-range-end .ant-picker-cell-inner {
-    background: transparent !important;
-    background-color: transparent !important;
-    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.75) !important;
-    color: #ffffff !important;
-    font-weight: 700 !important;
-  }
-  .ant-picker-dropdown .ant-picker-ok .ant-btn,
-  .ant-picker-dropdown .ant-picker-ok button {
-    background-color: #5b21b6 !important;
-    border-color: #5b21b6 !important;
-    color: #fff !important;
-  }
 
   // ── DatePicker 달력 패널 (SCSS 하드코딩 오버라이드) ──────
-  .ant-picker-panel-layout {
-    .ant-picker-panel {
-      div[class*="ant-picker-"][class*="-panel"] {
-        .ant-picker-header-view {
-          .ant-picker-year-btn,
-          .ant-picker-month-btn,
-          .ant-picker-decade-btn {
-            color: var(--dark-text) !important;
-          }
-        }
-        &.ant-picker-month-panel,
-        &.ant-picker-year-panel,
-        &.ant-picker-decade-panel {
-          .ant-picker-body .ant-picker-content tbody tr td {
-            .ant-picker-cell-inner {
-              background-color: var(--dark-surface-2) !important;
-              color: var(--dark-text-muted) !important;
-            }
-            &.ant-picker-cell-in-view .ant-picker-cell-inner {
-              color: var(--dark-text) !important;
-            }
-            &:hover .ant-picker-cell-inner {
-              background-color: #2a2a42 !important;
-              color: var(--dark-text) !important;
-            }
-          }
-        }
-      }
-    }
-  }
 
   // ── 팝업 폼 행 구분선 ─────────────────────────────────
   .popupFormGroup {
@@ -518,23 +378,6 @@
     --ant-color-bg-elevated: #2f2f47;
     --ant-select-selector-bg: #2f2f47;
 
-    .ant-select,
-    .ant-select .ant-select-selector,
-    .ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector,
-    .formBox .ant-select .ant-select-selector {
-      background: #2f2f47 !important;
-      background-color: #2f2f47 !important;
-    }
-    .ant-select-selector {
-      border-color: rgba(255, 255, 255, 0.25) !important;
-    }
-    .ant-select-selection-item,
-    .ant-select-selection-placeholder,
-    .ant-select-selection-search-input {
-      background: transparent !important;
-      color: #d0d0e0 !important;
-    }
-    .ant-select-arrow { color: #888899 !important; }
   }
 
   // ── 팝업 폼 그룹 타이틀 (다크모드 가시성) ────────────────

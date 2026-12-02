@@ -7,27 +7,6 @@
   &:hover {
     border-color: transparent;
   }
-  & .ant-select-single {
-    width: 100%;
-    height: 35px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    & .ant-select-selector {
-      width: 100%;
-      height: 35px !important;
-      box-shadow: none !important;
-      & .ant-select-selection-search {
-        display: flex;
-        box-sizing: border-box;
-
-      }
-    }
-    &.ant-select .ant-select-arrow {
-      display: none !important;
-    }
-  }
 }
 
 // 비고인쇄 영역

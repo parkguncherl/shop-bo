@@ -5,7 +5,8 @@ import { Metadata } from 'next';
 
 // 정적 css 파일 목록
 import '@/styles/global.scss';
-// Tailwind CSS v4 + shadcn/ui 기반 스타일 (preflight 제외 → 기존 antd/scss 화면에 영향 없음)
+
+// Modal 심(components/modal/Modal.tsx)이 쓰는 .ant-modal-* 레이아웃 기본 CSS
 import './globals.css';
 
 import 'swiper/css';

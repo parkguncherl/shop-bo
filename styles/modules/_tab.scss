@@ -45,47 +45,10 @@
       border: 1px solid #ddd;
     }
   }
-}
-.antTabBox {
-  & .ant-tabs-nav {
-    margin-bottom: 10px;
-    &::before {
-      border: none;
-    }
-    & .ant-tabs-nav-wrap {
-      & .ant-tabs-nav-list {
-        & .ant-tabs-tab { // 탭 아이템
-          padding: 5px 15px;
-          & .ant-tabs-tab-btn {
-            font-family: "NotoSansKR", sans-serif;
-            color: #333;
-          }
-          & + .ant-tabs-tab {
-            margin: 0;
-          }
-          &.ant-tabs-tab-active {
-            //& .ant-tabs-tab-btn {
-            //  color: #fff;
-            //}
-          }
-        }
-        & .ant-tabs-ink-bar { // 탭 바
-          background-color: var(--background-color);
-          height: 100%;
-          border-radius: 10px;
-          z-index: -1;
-        }
-      }
-    }
-  }
-}
-.popupContent {
-  & .ant-tabs-nav {
-    margin-bottom: 0;
-  }
-}
-
+}
 // 그리드 검색결과
+
+
 .noRowsOverlayBox {
   display: flex;
   flex-direction: column;
@@ -102,4 +65,3 @@
     background-size: 80% auto;
   }
 }
-

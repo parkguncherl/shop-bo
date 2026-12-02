@@ -165,8 +165,7 @@
         flex-direction: column;
         width: 100%;
         min-height: 30px;
-        & input, // 공통 input, select
-        & .ant-select {
+       & input {
           max-width: 100%;
         }
       }
@@ -217,12 +216,6 @@
     display: flex;
     & .txtChk {
       width: 100px;
-      & .ant-checkbox-wrapper {
-        & span:nth-child(2) {
-          font-size: var(--xs-size);
-          font-weight: 400;
-        }
-      }
     }
     & .selInp {
       width: 60%;

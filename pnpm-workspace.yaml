@@ -1,0 +1,7 @@
+allowBuilds:
+  '@nestjs/core': set this to true or false
+  '@openapitools/openapi-generator-cli': true
+  '@parcel/watcher': true
+  canvas: true
+  sharp: true
+  unrs-resolver: set this to true or false

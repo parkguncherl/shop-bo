@@ -93,12 +93,6 @@
     border-radius: 50px;
     background-color: var(--background-hover-color);
     margin-top: -17px;
-    & .ant-spin {
-      & .ant-spin-dot {
-        width: 17px;
-        height: 17px;
-      }
-    }
   }
 }
 @keyframes spin {

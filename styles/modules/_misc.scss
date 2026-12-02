@@ -199,15 +199,7 @@
   border-top: none !important;
 }
 
-// 셀렉트박스 (선택하는거)
-.error {
-  & .formBox.border {
-    & .ant-select-selector {
-      border-color: #E94C56;
-    }
-  }
-}
-
+// 셀렉트박스 (선택하는거)
 // 버튼 컨테이너를 relative로 설정
 .shortcut-button-container {
   position: relative;
@@ -319,9 +311,6 @@
 }
 dl.imgToggle {
   dt { min-width: unset; width: auto; }
-  dd .formBox .ant-segmented {
-    .ant-segmented-item-label { padding: 0 6px; font-size: 11px; }
-  }
 }
 
 // ── wideInputPop: 팝업 폼 입력을 셀(dd) 제한폭까지 확장 ──────────

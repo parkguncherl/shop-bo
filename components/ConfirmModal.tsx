@@ -1,11 +1,11 @@
 ﻿import ModalLayout from './ModalLayout';
 import React, { PropsWithChildren, ReactNode, useEffect, useRef } from 'react';
 import { PopupFooter } from './popup';
-import styled from 'styled-components';
 import { FieldValues, Path, useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { YupSchema } from '@/libs';
 import dayjs from 'dayjs';
+import styles from './ConfirmModal.module.scss';
 
 interface Props<FT extends FieldValues> {
   open: boolean;
@@ -258,22 +258,11 @@ export function ConfirmModal<FT extends FieldValues>({
         }
       }}
     >
-      <Container /* ref={modalRef} */>
+      <div className={styles.container} /* ref={modalRef} */>
         {/*<Image src={ConfirmIcon} alt={''} style={{ width: 50, height: 50 }} />*/}
         {title2 ? title2 : <div dangerouslySetInnerHTML={{ __html: title || '' }} />}
-        {warningMessage ? <div className={'warn_txt'}>{warningMessage}</div> : null}
-      </Container>
+        {warningMessage ? <div className={styles.warn_txt}>{warningMessage}</div> : null}
+      </div>
     </ModalLayout>
   );
 }
-const Container = styled.div.attrs({})<React.HTMLAttributes<HTMLDivElement>>`
-  display: flex;
-  align-items: center;
-  height: 100px;
-  justify-content: space-around;
-  flex-direction: column;
-
-  .warn_txt {
-    color: rgb(206, 58, 58);
-  }
-`;

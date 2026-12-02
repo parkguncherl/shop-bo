@@ -12,7 +12,7 @@ interface CustomShortcutButtonProps {
   title?: string;
   disableOnInput?: boolean;
   isButton?: boolean; // button 또는 li로 렌더링 선택
-  as?: keyof JSX.IntrinsicElements; // 렌더링할 HTML 요소 타입
+  as?: keyof React.JSX.IntrinsicElements; // 렌더링할 HTML 요소 타입
   loadingText?: string;
   isLoading?: boolean;
   disabled?: boolean;

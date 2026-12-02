@@ -223,17 +223,6 @@
         }
       }
     }
-    :global(.ant-checkbox-checked .ant-checkbox-inner) {
-      background-color: var(--purple);
-      border-color: var(--purple);
-    }
-    :global(.ant-checkbox-checked::after) {
-      border-color: var(--purple);
-    }
-    :global(.ant-checkbox:hover .ant-checkbox-inner),
-    :global(.ant-checkbox-input:focus + .ant-checkbox-inner) {
-      border-color: var(--purple);
-    }
   }
   .clickbtn {
     display: flex;

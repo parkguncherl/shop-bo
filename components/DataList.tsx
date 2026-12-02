@@ -15,8 +15,8 @@ interface Props {
   placeholder?: string;
   required?: boolean;
   wrapperClassNames?: string;
-  refOfInput?: React.RefObject<HTMLInputElement>;
-  refOfSelect?: React.RefObject<HTMLSelectElement>;
+  refOfInput?: React.RefObject<HTMLInputElement | null>;
+  refOfSelect?: React.RefObject<HTMLSelectElement | null>;
   selectorShowAction?: ('focus' | 'click')[] | undefined;
   list?: string; // datalist 사용을 위한 속성
   value?: string;

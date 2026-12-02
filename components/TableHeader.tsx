@@ -18,7 +18,7 @@ interface Props {
   paging?: PageObject;
   setPaging?: (pagingInfo: PageObject | undefined) => void | undefined;
   search?: () => void;
-  gridRef?: RefObject<AgGridReact>;
+  gridRef?: RefObject<AgGridReact | null>;
   isPaging?: boolean;
 }
 

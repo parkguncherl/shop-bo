@@ -171,19 +171,19 @@ export const MenuModPop = ({ data, callback }: Props) => {
                 <Input title={'상위코드명'} disable={true} value={data.menuUpperNm} />
               </PopupSearchType>
               <PopupSearchType className={'type_1'}>
-                <FormInput<MenuRequestUpdate> control={control} name={'menuCd'} label={'코드'} required={true} />
+                <FormInput<MenuFormData> control={control} name={'menuCd'} label={'코드'} required={true} />
               </PopupSearchType>
               <PopupSearchType className={'type_1'}>
-                <FormInput<MenuRequestUpdate> control={control} name={'menuNm'} label={'이름'} required={true} />
+                <FormInput<MenuFormData> control={control} name={'menuNm'} label={'이름'} required={true} />
               </PopupSearchType>
               <PopupSearchType className={'type_1'}>
-                <FormInput<MenuRequestUpdate> control={control} name={'menuEngNm'} label={'영문명'} />
+                <FormInput<MenuFormData> control={control} name={'menuEngNm'} label={'영문명'} />
               </PopupSearchType>
               <PopupSearchType className={'type_1'}>
-                <FormInput<MenuRequestUpdate> control={control} name={'menuUri'} label={menuUriTitle} required={true} />
+                <FormInput<MenuFormData> control={control} name={'menuUri'} label={menuUriTitle} required={true} />
               </PopupSearchType>
               <PopupSearchType className={'type_1'}>
-                <FormInput<MenuRequestUpdate> control={control} name={'menuOrder'} label={'순서'} required={true} />
+                <FormInput<MenuFormData> control={control} name={'menuOrder'} label={'순서'} required={true} />
               </PopupSearchType>
             </PopupSearchBox>
           </PopupContent>

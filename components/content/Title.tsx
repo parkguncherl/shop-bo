@@ -15,7 +15,7 @@ interface Props {
   remove?: () => void;
   close?: () => void;
   filters?: object;
-  children?: JSX.Element;
+  children?: React.JSX.Element;
   style?: React.CSSProperties;
   titleStyle?: React.CSSProperties;
   readOnly?: boolean;

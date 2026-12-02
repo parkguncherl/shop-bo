@@ -57,30 +57,6 @@
             display: flex;
             width: 100%;
           }
-          & .ant-progress {
-            height: 15px;
-            line-height: 1;
-            & .ant-progress-outer {
-              position: relative;
-              height: 100%;
-              & .ant-progress-inner {
-                height: 100%;
-                & .ant-progress-bg.ant-progress-bg-inner {
-                  height: 100% !important;
-                  background-color: var(--main-color) !important;
-                }
-                & .ant-progress-text {
-                  font-size: 11px;
-                  position: absolute;
-                  top: 1px;
-                  left: 50%;
-                  transform: translateX(-50%);
-                  color: #fff;
-                  margin: 0;
-                }
-              }
-            }
-          }
         }
       }
     }
@@ -93,15 +69,6 @@
           & strong {
             font-size: 22px;
             font-weight: 500;
-          }
-          & .ant-progress {
-            width: 60px;
-            & .ant-progress-bg.ant-progress-bg-inner {
-              height: 13px !important;
-            }
-            & .ant-progress-text {
-              font-size: 10px;
-            }
           }
         }
         & dd {

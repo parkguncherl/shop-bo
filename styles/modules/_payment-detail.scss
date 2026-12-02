@@ -104,25 +104,6 @@
         & > .formBox.border {
           width: 120px;
           border: none !important;
-          & .ant-select {
-            position: relative;
-            & .ant-select-selector {
-              padding: 0;
-              border: none !important;
-              & .ant-select-selection-search {
-                width: 0;
-              }
-              & .ant-select-selection-item {
-                display: none;
-              }
-              & .ant-select-selection-placeholder {
-                display: none;
-              }
-            }
-            & .ant-select-arrow {
-              left: 11px;
-            }
-          }
         }
       }
     }
@@ -145,9 +126,6 @@
         width: 100%;
         border: none !important;
         padding-left: 75px;
-        & .ant-select {
-          max-width: 100%;
-        }
       }
     }
     &.disabled {
@@ -294,13 +272,6 @@
                 width: 100%;
                 & dt {
                   width: 100px;
-                  & .ant-select {
-                    margin-left: -12px;
-                    & .ant-select-selection-item {
-                      font-size: var(--m-size);
-                      font-weight: 200;
-                    }
-                  }
                 }
                 & dd {
                   display: flex;
@@ -336,8 +307,5 @@
 }
 .paySwitch { // pay 스위치
   background: #bbb;
-  &:hover:not(.ant-switch-disabled) {
-    background: #aaa;
-  }
 }
 

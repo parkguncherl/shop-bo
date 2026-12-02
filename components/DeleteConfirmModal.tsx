@@ -1,9 +1,9 @@
 ﻿import ModalLayout from './ModalLayout';
 import React, { PropsWithChildren } from 'react';
 import { PopupFooter } from './popup';
-import styled from 'styled-components';
 import Image from 'next/image';
 import ConfirmIcon from '@/public/ico/ico_confirm.svg';
+import styles from './DeleteConfirmModal.module.scss';
 
 interface Props {
   dispTitle?: string;
@@ -40,18 +40,10 @@ export function DeleteConfirmModal({ dispTitle, open, width, style, onConfirm, o
       }
       onClose={onClose}
     >
-      <Container>
+      <div className={styles.container}>
         <Image src={ConfirmIcon} alt={''} style={{ width: 50, height: 50, marginBottom: '10px' }} />
         <div style={{ whiteSpace: 'pre-wrap', textAlign: 'center' }}>{dispTitle || '삭제하시겠습니까?'}</div>
-      </Container>
+      </div>
     </ModalLayout>
   );
 }
-
-const Container = styled.div`
-  display: flex;
-  align-items: center;
-  height: 100px;
-  justify-content: space-around;
-  flex-direction: column;
-`;

@@ -214,9 +214,6 @@
           }
         }
       }
-      & .ant-select {
-        height: 30px;
-      }
       & .total {
         display: flex;
         font-size: var(--s-size);
@@ -297,7 +294,7 @@
       min-height: 0;
     }
   }
-  .popBody .formBox .ant-select, .popBody .formBox input {
+ .popBody .formBox input {
     max-width: 100%;
   }
 }
@@ -325,45 +322,6 @@
           padding: 5px 10px;
           &:first-child {
             padding-left: 0;
-          }
-          & .ant-select {
-            min-width: 100px;
-            border-radius: 3px;
-            height: 30px;
-            border: 1px solid #ddd;
-            & .ant-select-selector {
-              border: none;
-              background-color: #fff;
-              border-radius: 3px;
-              transition: .2s;
-              & .ant-select-selection-search {
-                & .ant-select-selection-search-input {
-                  height: 100%;
-                }
-              }
-              & .ant-select-selection-item {
-                color: #333;
-                line-height: 24px;
-                font-size: var(--s-size);
-              }
-            }
-            &.ant-select-open {
-              & .ant-select-selector {
-                background-color: rgba(255, 255, 255, .3);
-                & .ant-select-selection-item {
-                  color: #333;
-                }
-              }
-            }
-            & .ant-select-arrow {
-              & svg {
-                width: 10px;
-                & path {
-                  color: #333;
-                  font-size: var(--xs-size);
-                }
-              }
-            }
           }
           &.total {
             & strong {
@@ -421,35 +379,6 @@
       display: flex;
       position: relative;
       gap: 10px;
-      & .ant-select {
-        // 샘플,미송 드롭다운 박스
-        &.previewDropDown {
-          display: none;
-          width: 100px;
-          position: absolute;
-          top: 36px;
-          right: 70px;
-          z-index: 1;
-          &.on {
-            display: block;
-          }
-          &::before {
-            content: "";
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 265px;
-            height: 30px;
-            background-color: #fff;
-            z-index: 0;
-          }
-        }
-        height: 30px;
-        & .ant-select-selector {
-          border-radius: 5px;
-        }
-      }
 
       & .favoriteBtn {
         display: flex;
@@ -722,104 +651,6 @@ dl.fullWidthSel {
 }
 
 // paging
-.pagingBox {
-  padding: 19px 25px 0 25px;
-  & ul {
-    display: flex;
-    gap: 3px;
-    justify-content: center;
-    & li {
-      & a {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-width: 30px;
-        height: 30px;
-        padding: 0 5px;
-        box-sizing: border-box;
-        border-radius: 3px;
-        font-weight: 300;
-        font-size: var(--m-size);
-        color: #666;
-        transition: .2s;
-        cursor: pointer; // 2022-03-21, 페이지 숫자 커서 추가
-        &:hover,
-        &:focus{
-          background-color: var(--main-color);
-          color: #fff;
-        }
-      }
-    }
-    & li.on {
-      & a {
-        background-color: var(--main-color);
-        color: #fff;
-      }
-    }
-    & li.prev_all {
-      & a {
-        min-width: 30px;
-        padding: 0;
-        background: no-repeat center;
-        background-size: auto 11px;
-        border: none;
-        background-image: url(../../public/images/ico_prev_all_off.svg);
-      }
-      &:hover {
-        a {
-          background-color: var(--main-color);
-          background-image: url(../../public/images/ico_prev_all_on.svg);
-        }
-      }
-    }
-    & li.prev {
-      a {
-        min-width: 30px;
-        padding: 0;
-        background: no-repeat center;
-        background-size: auto 11px;
-        border: none;
-        background-image: url(../../public/images/ico_prev_off.svg);
-      }
-      &:hover {
-        a {
-          background-color: var(--main-color);
-          background-image: url(../../public/images/ico_prev_on.svg);
-        }
-      }
-    }
-    & li.next {
-      a {
-        min-width: 30px;
-        padding: 0;
-        background: no-repeat center;
-        background-size: auto 11px;
-        border: none;
-        background-image: url(../../public/images/ico_next_off.svg);
-      }
-      &:hover {
-        a {
-          background-color: var(--main-color);
-          background-image: url(../../public/images/ico_next_on.svg);
-        }
-      }
-    }
-    & li.next_all {
-      & a {
-        min-width: 30px;
-        padding: 0;
-        background: no-repeat center;
-        background-size: auto 11px;
-        border: none;
-        background-image: url(../../public/images/ico_next_all_off.svg);
-      }
-      &:hover a {
-        background-color: var(--main-color);
-        background-image: url(../../public/images/ico_next_all_on.svg);
-      }
-    }
-  }
-}
 
 // sammary table
 .tblBox {
@@ -885,20 +716,10 @@ dl.fullWidthSel {
       }
     }
   }
-  &.payment {
-    & .formBox {
-      & .ant-picker {
-        width: 250px;
-      }
-    }
-  }
   &.vat {
     & .formBox {
       & > dl {
         width: 100%;
-      }
-      & .ant-picker {
-        width: 250px;
       }
     }
   }
@@ -909,28 +730,6 @@ dl.fullWidthSel {
     display: flex;
     align-items: center;
     gap: 5px;
-  }
-  & .ant-checkbox-wrapper span {
-    font-weight: 300;
-  }
-  & .ant-radio-wrapper {
-    display: flex;
-    justify-content: center;
-    margin: 0;
-    & span.ant-radio+* {
-      display: flex;
-      font-weight: 300;
-      color: #333;
-      font-size: var(--s-size);
-    }
-    &.solo {
-      & span.ant-radio+* {
-        padding: 0;
-      }
-    }
-    & .ant-radio {
-      display: flex;
-    }
   }
   & .between {
     display: flex;
@@ -1016,20 +815,7 @@ dl.fullWidthSel {
       }
     }
   }
-}
-.ant-switch {
-  background-color: #0F2D76;
-  &:hover:not(.ant-switch-disabled) {
-    background-color: #071a47;
-  }
-}
-.ant-switch.ant-switch-checked {
-  background: var(--main-color);
-}
-.ant-switch.ant-switch-checked:hover:not(.ant-switch-disabled) {
-  background: #0260a3;
-}
-.etcTxt {
+}.etcTxt {
   font-size: var(--s-size);
 }
 

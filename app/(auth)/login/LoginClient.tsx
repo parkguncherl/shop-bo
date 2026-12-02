@@ -13,7 +13,7 @@ import FormInput from '@/components/form/FormInput';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Timer, YupSchema } from '@/libs';
 import { LoginRequest, LoginResponse } from '@/generated';
-import { deleteCookie, getCookie, setCookie } from 'cookies-next';
+import { deleteCookie, getCookie, setCookie } from 'cookies-next/client';
 import { CheckBox } from '@/components/CheckBox';
 import { LOCAL_STORAGE_WMS_HISTORY, Otp } from '@/libs/const';
 import { UAParser } from 'ua-parser-js';

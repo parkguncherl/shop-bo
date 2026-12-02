@@ -40,7 +40,7 @@ export const PopupLayout = ({
   ...props
 }: Props) => {
   const el = useRef<HTMLDivElement | null>(null);
-  const draggleRef = useRef<any>();
+  const draggleRef = useRef<any>(null);
   const escCloseIsEnabled = useRef(true);
   const [disabled, setDisabled] = useState<boolean>(false);
   const [bounds, setBounds] = useState({

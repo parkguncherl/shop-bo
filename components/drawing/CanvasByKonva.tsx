@@ -13,7 +13,7 @@ import icoRedo from '@/public/images/ico_redo.svg';
 // CanvasByKonva props interface 및 연관 interface
 interface CanvasByKonvaProps {
   img?: ImgOnCanvasByKonva;
-  wrapperRef: React.RefObject<HTMLDivElement>; // wrapper 태그의 너비, 높이를 통하여 캔버스 비율이 결정되므로 반드시 전달되어야 함
+  wrapperRef: React.RefObject<HTMLDivElement | null>; // wrapper 태그의 너비, 높이를 통하여 캔버스 비율이 결정되므로 반드시 전달되어야 함
 
   ref?: React.Ref<CanvasByKonvaRef>;
   tool?: 'pen' | 'eraser';

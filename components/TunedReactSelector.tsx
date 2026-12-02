@@ -1,6 +1,6 @@
 import React, { useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { useDarkMode } from '@/contexts/ThemeContext';
-import { ActionMeta, InputActionMeta, SelectInstance } from 'react-select';
+import { ActionMeta, InputActionMeta } from 'react-select';
 import { DropDownOption } from '@/types/DropDownOptions';
 import ClientSidedReactSelect from './clientSideOnly/ClientSidedReactSelect';
 
@@ -40,7 +40,8 @@ export const TunedReactSelector = ({
   multiValues,
   onChangeMulti,
 }: Props) => {
-  const selectRef = useRef<SelectInstance>(null);
+  // dynamic() 래퍼라 ref 타입이 유니온으로 풀림. current 를 읽는 곳이 없어 any 로 둠
+  const selectRef = useRef<any>(null);
   const memoizedOptions = useMemo(() => {
     console.log('TunedReactSelector option ==>', options);
     return options; // 반드시 return 필요

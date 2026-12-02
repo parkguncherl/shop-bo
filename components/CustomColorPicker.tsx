@@ -6,7 +6,7 @@ interface Props {
   title?: string;
   name: string;
   pickerRef?: React.RefObject<ChromePicker>;
-  wrapperRef?: React.RefObject<HTMLElement>; // react color 엘리먼트를 출력하기 위하여 필요한 상위 wrapper 참조
+  wrapperRef?: React.RefObject<HTMLElement | null>; // react color 엘리먼트를 출력하기 위하여 필요한 상위 wrapper 참조
   keyDownEvent?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   required?: boolean;
   wrapperClassNames?: string;

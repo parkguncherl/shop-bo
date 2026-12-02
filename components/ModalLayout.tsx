@@ -28,7 +28,7 @@ export default function ModalLayout({
   ...props
 }: PropsWithChildren<Props>) {
   const [confirmModal, setConfirmModal] = useState(false);
-  const draggleRef = useRef<any>();
+  const draggleRef = useRef<any>(null);
   const [disabled, setDisabled] = useState<boolean>(true);
   const [bounds, setBounds] = useState({
     left: 0,

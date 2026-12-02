@@ -1,0 +1,98 @@
+.pagingBox {
+  padding: 19px 25px 0 25px;
+  & ul {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    & li {
+      & a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 30px;
+        height: 30px;
+        padding: 0 5px;
+        box-sizing: border-box;
+        border-radius: 3px;
+        font-weight: 300;
+        font-size: var(--m-size);
+        color: #666;
+        transition: .2s;
+        cursor: pointer; // 2022-03-21, 페이지 숫자 커서 추가
+        &:hover,
+        &:focus{
+          background-color: var(--main-color);
+          color: #fff;
+        }
+      }
+    }
+    & li.on {
+      & a {
+        background-color: var(--main-color);
+        color: #fff;
+      }
+    }
+    & li.prev_all {
+      & a {
+        min-width: 30px;
+        padding: 0;
+        background: no-repeat center;
+        background-size: auto 11px;
+        border: none;
+        background-image: url(../public/images/ico_prev_all_off.svg);
+      }
+      &:hover {
+        a {
+          background-color: var(--main-color);
+          background-image: url(../public/images/ico_prev_all_on.svg);
+        }
+      }
+    }
+    & li.prev {
+      a {
+        min-width: 30px;
+        padding: 0;
+        background: no-repeat center;
+        background-size: auto 11px;
+        border: none;
+        background-image: url(../public/images/ico_prev_off.svg);
+      }
+      &:hover {
+        a {
+          background-color: var(--main-color);
+          background-image: url(../public/images/ico_prev_on.svg);
+        }
+      }
+    }
+    & li.next {
+      a {
+        min-width: 30px;
+        padding: 0;
+        background: no-repeat center;
+        background-size: auto 11px;
+        border: none;
+        background-image: url(../public/images/ico_next_off.svg);
+      }
+      &:hover {
+        a {
+          background-color: var(--main-color);
+          background-image: url(../public/images/ico_next_on.svg);
+        }
+      }
+    }
+    & li.next_all {
+      & a {
+        min-width: 30px;
+        padding: 0;
+        background: no-repeat center;
+        background-size: auto 11px;
+        border: none;
+        background-image: url(../public/images/ico_next_all_off.svg);
+      }
+      &:hover a {
+        background-color: var(--main-color);
+        background-image: url(../public/images/ico_next_all_on.svg);
+      }
+    }
+  }
+}

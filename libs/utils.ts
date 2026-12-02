@@ -1,4 +1,4 @@
-import { CookieValueTypes } from 'cookies-next';
+import { CookieValueTypes } from 'cookies-next/client';
 import dayjs, { Dayjs } from 'dayjs';
 import 'dayjs/locale/ko';
 import { CodeDropDown } from '@/generated';

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getCookie } from 'cookies-next';
+import { getCookie } from 'cookies-next/client';
 import { getSession } from 'next-auth/react';
 import dayjs from 'dayjs';
 

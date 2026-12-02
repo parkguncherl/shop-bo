@@ -1,49 +1,4 @@
-﻿// 레인지 데이트피커
-.ant-picker-range .ant-picker-active-bar,
-.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-range-start:not(.ant-picker-cell-range-end) .ant-picker-cell-inner,
-.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-selected:not(.ant-picker-cell-disabled) .ant-picker-cell-inner,
-.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-range-start:not(.ant-picker-cell-disabled) .ant-picker-cell-inner,
-.ant-picker-dropdown .ant-picker-cell-in-view.ant-picker-cell-range-end:not(.ant-picker-cell-disabled) .ant-picker-cell-inner {
-  background: var(--main-color);
-}
-.ant-picker-dropdown .ant-picker-header-view > button:hover {
-  color: var(--main-color);
-}
-
-[class^="ant-select"], [class*=" ant-select"] {
-  font-family: 'NotoSansKR', sans-serif;
-}
-[class^="ant-picker"], [class*=" ant-picker"] {
-  font-family: 'NotoSansKR', sans-serif;
-}
-.ant-select {
-  & .ant-select-arrow { // 전체 select 아이콘 바꾸기
-    & .ant-select-suffix {
-      &::after {
-        content: "";
-        display: block;
-        width: 12px;
-        height: 7px;
-        background: url(../../public/images/ico_downArow.svg) no-repeat center !important;
-        transition: .2s;
-      }
-
-      & svg {
-        display: none;
-      }
-    }
-  }
-  &.ant-select-open {
-    & .ant-select-arrow {
-      & .ant-select-suffix {
-        &::after {
-          transform: rotate(180deg);
-        }
-      }
-    }
-  }
-}
-
+﻿// 레인지 데이트피커
 // searchBox
 .searchBox {
   display: flex;
@@ -131,29 +86,12 @@
             & .selBox { // 셀렉트박스
               min-width: 89px;
             }
-            & .ant-picker { // 데이트피커
-              width: 150px;
-            }
-            & .ant-picker.ant-picker-range { // 기간 데이트피커
-              width: 250px;
-            }
-            & .ant-switch { // 스위치
-              & .ant-switch-inner .ant-switch-inner-checked, & .ant-switch-inner .ant-switch-inner-unchecked {
-                word-break: keep-all;
-              }
-            }
           }
           & .list { // 소매처 검색
             width: 200px;
           }
           & .searchInputBox { // 데이터리스트
             width: 180px;
-          }
-          & .ant-radio-group { // 라디오그룹
-            flex-wrap: nowrap;
-            & .ant-radio-wrapper span.ant-radio + * {
-              word-break: keep-all;
-            }
           }
         }
       }
@@ -189,17 +127,6 @@
       &:hover {
         & .ant-input-affix-wrapper {
           border-color: var(--hover-color);
-        }
-      }
-      & .ant-select {
-        height: 28px;
-        & .ant-select-selector {
-          height: 28px !important;
-          & .ant-select-selection-search {
-            & input {
-              height: 28px;
-            }
-          }
         }
       }
     }

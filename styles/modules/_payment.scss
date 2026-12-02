@@ -36,8 +36,7 @@
 
 .popBody {
   & .formBox {
-    & .ant-select,
-    & input {
+   & input {
       width: 100%;
       max-width: 250px;
     }
@@ -46,8 +45,7 @@
     & dl {
       width: 100%;
     }
-    & .ant-select,
-    & input {
+   & input {
       max-width: 100%;
     }
   }
@@ -67,14 +65,7 @@
     }
 
   }
-}
-.ant-select.focus {
-  &.ant-select-focused.ant-select-outlined:not(.ant-select-disabled):not(.ant-select-custmize-input):not(.ant-pagination-size-changer) .ant-select-selector {
-    box-shadow: none;
-    border-color: var(--focus-color);
-  }
-}
-.searchArea {
+}.searchArea {
   & > div {
     padding-top: 2px;
   }
@@ -97,10 +88,6 @@
         font-weight: 200;
       }
     }
-    & .ant-select {
-      width: 100%;
-      max-width: 100%;
-    }
   }
   & .formBox.inpChk {
 
@@ -109,106 +96,14 @@
     }
   }
 
-  & .formBox {
-    & .ant-select {
-      width: 100%;
-      max-width: 100%;
-    }
-  }
   & .formBox.inpChk {
 
     & > input {
       width: calc(100% - 92px);
     }
   }
-  .formBox .selBox .ant-space-item .ant-select {
-    height: auto;
-  }
-  .formBox .selBox .ant-space-item .ant-select .ant-select-selector {
-  }
-  .formBox .selBox .ant-space-item .ant-select .ant-select-selector .ant-select-selection-item {
-    height: 22px;
-  }
-  .formBox .selBox .ant-space-item .ant-select-selection-item-content {
-    font-size: var(--s-size);
-  }
 
-  & .type_2 {
-    & dl {
-      & dt {
-        & .ant-select {
-          height: 25px;
-          & .ant-select-selector {
-            padding: 0;
-            height: 25px;
-            border: none;
-            inset-inline-start: 0;
-            inset-inline-end: 0;
-            & .ant-select-selection-item {
-              font-size: var(--s-size);
-              color: #333;
-            }
-            & .ant-select-selection-search-input {
-              height: 25px;
-            }
-            & .ant-select-selection-search {
-              width: 100%;
-              inset-inline-start: 0;
-              inset-inline-end: 0;
-            }
-          }
-          & .ant-select-arrow {
-            inset-inline-end: 0;
-            & svg {
-              font-size: 11px;
-              color: #333;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-.searchOption.ant-select-dropdown {
-  padding: 5px 10px;
-  & .ant-select-item.ant-select-item-option {
-    padding: 5px;
-    & .ant-select-item-option-content {
-      font-size: var(--xs-size);
-    }
-  }
-}
-.ant-select-item {
-  padding: 5px 6px;
-  & .ant-select-item-option-content { // 신규 아이콘
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    & span {
-      display: flex;
-      font-size: 11px;
-      padding: 1px 8px;
-      border-radius: 15px;
-      color: #fff;
-      background-color: var(--blue-color);
-    }
-  }
-}
-.ant-select-dropdown {
-  padding: 10px 5px 10px 5px;
-  color: #333;
-  & .ant-select-item {
-    padding: 5px 5px 5px 0px;
-  }
-  & .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
-    background-color: var(--background-color);
-  }
-  & .ant-select-item-empty {
-    font-size: var(--s-size);
-    word-break: keep-all;
-  }
-}
-.selectOpt { // 구분1 셀렉터
+}.selectOpt { // 구분1 셀렉터
   display: flex;
   justify-content: space-between;
   cursor: pointer;
@@ -234,15 +129,7 @@
       cursor: pointer;
     }
   }
-}
-.ant-select-selector {
-  & .selectOpt {
-    & button {
-      display: none;
-    }
-  }
-}
-.selectAdd {
+}.selectAdd {
   margin-top: 5px;
   & button {
     display: flex;
