@@ -10,8 +10,9 @@ import { toastError, toastSuccess } from '@/components';
 import styles from '@/styles/login.module.scss';
 import { FindPassPop, FirstPassChangePop } from '@/components/popup/system/login';
 import FormInput from '@/components/form/FormInput';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { Timer, YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { loginVerificationSchema } from './LoginClient.schema';
+import { Timer } from '@/libs';
 import { LoginRequest, LoginResponse } from '@/generated';
 import { deleteCookie, getCookie, setCookie } from 'cookies-next/client';
 import { CheckBox } from '@/components/CheckBox';
@@ -91,7 +92,7 @@ const LoginClient = () => {
     getValues,
     formState: { errors, isValid },
   } = useForm<LoginVerificationFields>({
-    resolver: yupResolver(YupSchema.LoginVerificationRequest(defaultValues)), // 완료
+    resolver: zodResolver(loginVerificationSchema(defaultValues)),
     defaultValues,
     mode: 'onSubmit',
   });

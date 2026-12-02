@@ -8,8 +8,8 @@ import PopupFormType from '@/components/popup/content/PopupFormType';
 import FormInput from '@/components/form/FormInput';
 import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form';
 import { useMutation } from '@tanstack/react-query';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { productContentsSchema } from './ProductContentPop.schema';
 import { toastError, toastSuccess } from '@/components/ToastMessage';
 import { Formatter, RegExpression } from '@/libs/const';
 import { ConfirmModal } from '@/components/ConfirmModal';
@@ -106,7 +106,7 @@ const ProductContentPop = ({ open, onClose, onSuccess, mode = 'ADD', productCont
     reset,
     //formState: { errors, isValid },
   } = useForm<ProductContentFields>({
-    resolver: yupResolver(YupSchema.ProductContentsRequest()),
+    resolver: zodResolver(productContentsSchema()),
     mode: 'onChange',
   });
 

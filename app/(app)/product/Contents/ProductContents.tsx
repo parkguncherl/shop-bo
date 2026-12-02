@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import { Title, toastError, toastSuccess } from '@/components';
 import { useCommonStore } from '@/stores';
 import { SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { productContentsSchema } from './ProductContents.schema';
 import FormEnhancedTextArea, { ContentElement, EnhancedTextAreasMode, FileInfo } from '@/components/form/FormEnhancedTextArea';
 import FormInput from '@/components/form/FormInput';
 import { ConfirmModal } from '@/components/ConfirmModal';
@@ -46,7 +46,7 @@ const ProductContents = () => {
     getValues,
     formState: { errors, isValid },
   } = useForm<ProductContentsFields>({
-    resolver: yupResolver(YupSchema.ProductContentsRequest()) as any,
+    resolver: zodResolver(productContentsSchema()) as any,
     mode: 'onChange',
   });
 

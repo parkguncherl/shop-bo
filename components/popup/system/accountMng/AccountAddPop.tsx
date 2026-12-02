@@ -7,8 +7,9 @@ import { toastError, toastSuccess } from '@/components/ToastMessage';
 import { UserRequestCreate, UserRequestCreateUseYn } from '@/generated';
 import { DefaultOptions, Placeholder } from '@/libs/const';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { authApi, YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { authApi } from '@/libs';
+import { accountAddSchema } from './AccountAddPop.schema';
 import FormInput from '@/components/form/FormInput';
 import FormDropDown from '@/components/form/FormDropDown';
 import Loading from '@/components/Loading';
@@ -37,7 +38,7 @@ export const AccountAddPop = ({ open, onClose }: AccountAddPopProps) => {
     //formState: { errors, isValid },
     //clearErrors,
   } = useForm<UserRequestCreate>({
-    resolver: yupResolver<UserRequestCreate>(YupSchema.AccountRequest()), // 완료
+    resolver: zodResolver(accountAddSchema()),
     defaultValues: {
       loginId: session.data?.user.loginId || '',
       userNm: session.data?.user.userNm || '',

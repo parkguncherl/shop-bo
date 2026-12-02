@@ -10,8 +10,8 @@ import { Controller, SubmitErrorHandler, SubmitHandler, useForm, useWatch } from
 import { useCode } from '@/hooks/useCode';
 import { TunedReactSelector } from '@/components/TunedReactSelector';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { productInfoAddSchema } from './ProductInfoAddPop.schema';
 import { toastError, toastSuccess } from '@/components';
 import { ConfirmModal } from '@/components/ConfirmModal';
 import { ProductMngRequestInsertProduct, ProductMngRequestInsertProductDet, ProductMngResponseProductInfo } from '@/generated';
@@ -113,8 +113,7 @@ const ProductInfoAddPop = ({ open, onClose, onSuccess, productInfo, sizeInfo }: 
     setValue,
     //formState: { errors, isValid },
   } = useForm<ProductInfoCreateFields>({
-    // resolver: yupResolver(YupSchema.InsertProductInfoRequest(productInfo?.id)), todo
-    resolver: yupResolver(YupSchema.InsertProductInfoRequest(isFabricOptional)),
+    resolver: zodResolver(productInfoAddSchema(isFabricOptional)),
     mode: 'onChange',
     defaultValues: buildDefaultValues(),
   });

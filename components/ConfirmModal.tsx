@@ -2,8 +2,6 @@
 import React, { PropsWithChildren, ReactNode, useEffect, useRef } from 'react';
 import { PopupFooter } from './popup';
 import { FieldValues, Path, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
 import dayjs from 'dayjs';
 import styles from './ConfirmModal.module.scss';
 
@@ -65,7 +63,6 @@ export function ConfirmModal<FT extends FieldValues>({
   const {
     formState: { errors, isValid },
   } = useForm<any>({
-    //resolver: yupResolver(YupSchema.RetailRegRequest()), // 완료
     defaultValues: {
       compPrnCd: 'B',
       remainYn: 'Y',

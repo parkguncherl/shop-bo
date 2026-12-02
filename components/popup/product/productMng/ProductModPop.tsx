@@ -10,8 +10,8 @@ import { Controller, SubmitErrorHandler, SubmitHandler, useForm, useWatch } from
 import { useCode } from '@/hooks/useCode';
 import { TunedReactSelector } from '@/components/TunedReactSelector';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { productModSchema } from './ProductModPop.schema';
 import { toastError, toastSuccess } from '@/components/ToastMessage';
 import { ConfirmModal } from '@/components/ConfirmModal';
 import { ProductMngRequestUpdateProduct, ProductMngResponseProductInfo } from '@/generated';
@@ -84,7 +84,7 @@ const ProductModPop = ({ open, onClose, onSuccess, productInfo }: ProductContent
     reset,
     //formState: { errors, isValid },
   } = useForm<ProductModFields>({
-    resolver: yupResolver(YupSchema.UpdateProductRequest(isFabricOptional)),
+    resolver: zodResolver(productModSchema(isFabricOptional)),
     mode: 'onChange',
   });
 

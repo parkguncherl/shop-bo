@@ -7,8 +7,8 @@ import { useMenuStore } from '@/stores';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import FormInput from '@/components/form/FormInput';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { menuAddSchema } from './MenuAddPop.schema';
 import Loading from '@/components/Loading';
 
 interface Props {
@@ -26,7 +26,7 @@ export const MenuAddPop = ({ data, callback }: Props) => {
     formState: { errors, isValid },
     clearErrors,
   } = useForm<MenuRequestCreate>({
-    resolver: yupResolver(YupSchema.MenuRequest({ upMenuCd: data.upMenuCd, menuUriTitle })), // 완료
+    resolver: zodResolver(menuAddSchema({ upMenuCd: data.upMenuCd, menuUriTitle })),
     defaultValues: data,
     mode: 'onSubmit',
   });

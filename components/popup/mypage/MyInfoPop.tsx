@@ -3,8 +3,8 @@
 import React from 'react';
 import { useSession } from 'next-auth/react';
 import { useForm, SubmitHandler } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { myInfoSchema } from './MyInfoPop.schema';
 import { useMutation } from '@tanstack/react-query';
 import { authApi } from '@/libs';
 import { PARTNER_CODE } from '@/libs/const';
@@ -19,7 +19,7 @@ import FormInput from '@/components/form/FormInput';
 import Loading from '@/components/Loading';
 import { useController } from 'react-hook-form';
 
-type MyInfoFields = {
+export type MyInfoFields = {
   userNm: string;
   phoneNo?: string;
   belongNm: string;
@@ -27,15 +27,6 @@ type MyInfoFields = {
   positionNm?: string;
   tema?: string;
 };
-
-const schema = yup.object({
-  userNm: yup.string().required('이름은 필수입니다.'),
-  phoneNo: yup.string().optional(),
-  belongNm: yup.string().required('소속은 필수입니다.'),
-  deptNm: yup.string().optional(),
-  positionNm: yup.string().optional(),
-  tema: yup.string().optional(),
-});
 
 const temaOptions = [
   { value: 'white', label: 'White' },
@@ -144,7 +135,7 @@ export const MyInfoPop = ({ open, onClose }: Props) => {
   const user = session?.user;
 
   const { handleSubmit, control } = useForm<MyInfoFields>({
-    resolver: yupResolver(schema),
+    resolver: zodResolver(myInfoSchema),
     values: {
       userNm: user?.userNm || '',
       phoneNo: user?.phoneNo || '',

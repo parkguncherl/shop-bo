@@ -10,7 +10,7 @@ export default [
     {
         // generated 는 openapi-generator 산출물이라 손대지 않는다.
         // 내부 상대경로(../base 등)는 모두 generated 폴더 안을 가리키므로 그대로 두어도 안전하다.
-        ignores: ["generated/**"],
+        ignores: ["generated/**", ".next/**"],
     },
     {
         files: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],

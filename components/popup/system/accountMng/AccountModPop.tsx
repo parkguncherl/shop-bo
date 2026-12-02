@@ -8,8 +8,8 @@ import { toastError, toastSuccess } from '@/components/ToastMessage';
 import { DefaultOptions, Placeholder } from '@/libs/const';
 import { DeleteConfirmModal } from '@/components/DeleteConfirmModal';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { accountModSchema } from './AccountModPop.schema';
 import FormInput from '@/components/form/FormInput';
 import FormDropDown from '@/components/form/FormDropDown';
 import Loading from '@/components/Loading';
@@ -42,7 +42,7 @@ export const AccountModPop = ({ data, open, onClose }: AccountModPopProps) => {
     // formState: { errors, isValid },
     // clearErrors,
   } = useForm<UserRequestUpdate>({
-    resolver: yupResolver(YupSchema.AccountRequestForUpdate()), // 완료
+    resolver: zodResolver(accountModSchema()),
     defaultValues: {
       id: data.id,
       loginId: data.loginId,

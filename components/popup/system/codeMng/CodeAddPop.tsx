@@ -9,8 +9,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toastError, toastSuccess } from '@/components/ToastMessage';
 import { Placeholder } from '@/libs/const';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { codeAddSchema } from './CodeAddPop.schema';
 import FormInput from '@/components/form/FormInput';
 import Loading from '@/components/Loading';
 import { PopupLayout } from '@/components/popup/PopupLayout';
@@ -41,7 +41,7 @@ export const CodeAddPop = ({ data }: Props) => {
     formState: { errors, isValid },
     clearErrors,
   } = useForm<CodeRequestCreateFields>({
-    resolver: yupResolver(YupSchema.CodeRequest()), // 완료
+    resolver: zodResolver(codeAddSchema()),
     defaultValues: {
       codeUpper: data.codeUpper,
       delYn: 'N',

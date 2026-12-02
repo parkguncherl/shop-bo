@@ -9,8 +9,8 @@ import { Input } from '@/components';
 import { PopupFooter } from '@/components/popup/PopupFooter';
 import { Placeholder } from '@/libs/const';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { codeModSchema } from './CodeModPop.schema';
 import FormInput from '@/components/form/FormInput';
 import FormDropDown from '@/components/form/FormDropDown';
 import Loading from '@/components/Loading';
@@ -30,7 +30,7 @@ export const CodeModPop = ({ data }: Props) => {
     formState: { errors, isValid },
     clearErrors,
   } = useForm<CodeRequestUpdate>({
-    resolver: yupResolver(YupSchema.CodeRequestForUpdate()), // 완료
+    resolver: zodResolver(codeModSchema()),
     defaultValues: {
       id: data.id,
       codeUpper: data.codeUpper,

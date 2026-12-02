@@ -5,7 +5,7 @@ import { PopupFooter } from '@/components/popup/PopupFooter';
 import { PopupContent } from '@/components/popup/PopupContent';
 import { PopupLayout } from '@/components/popup/PopupLayout';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { authApi, YupSchema } from '@/libs';
+import { authApi } from '@/libs';
 import { toastError, toastSuccess } from '@/components/ToastMessage';
 import { ConfirmModal } from '@/components/ConfirmModal';
 import {
@@ -22,7 +22,8 @@ import CustomNoRowsOverlay from '@/components/CustomNoRowsOverlay';
 import { GridSetting } from '@/libs/ag-grid';
 import { ColDef } from 'ag-grid-community';
 import { GlobalError, SubmitErrorHandler, SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { productDetInfoSchema } from './ProductDetInfoPop.schema';
 import { STNDR_COLOR_PALETTE } from '@/libs/const';
 import { useSession } from 'next-auth/react';
 
@@ -151,7 +152,7 @@ const ProductDetInfoPop = ({ open, onClose, productInfo }: ProductContentShowPop
     getValues,
     formState: { errors, isValid },
   } = useForm<ProductMngRequestInsertProductDet>({
-    resolver: yupResolver(YupSchema.InsertProductDetRequest()),
+    resolver: zodResolver(productDetInfoSchema()),
     mode: 'onChange',
     defaultValues: {
       skuDiscountRate: 0,

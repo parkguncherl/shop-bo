@@ -6,8 +6,8 @@ import { DeleteConfirmModal, Input, toastError, toastSuccess } from '@/component
 import { useCommonStore, useMenuStore } from '@/stores';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { menuModSchema } from './MenuModPop.schema';
 import FormInput from '@/components/form/FormInput';
 import Loading from '@/components/Loading';
 
@@ -33,7 +33,7 @@ export const MenuModPop = ({ data, callback }: Props) => {
     formState: { errors, isValid },
     clearErrors,
   } = useForm<MenuFormData>({
-    resolver: yupResolver(YupSchema.MenuRequestForUpdate({ menuCd: data.menuCd, upMenuCd: data.upMenuCd, menuUriTitle })), // 완료
+    resolver: zodResolver(menuModSchema({ menuCd: data.menuCd, upMenuCd: data.upMenuCd, menuUriTitle })),
     defaultValues: {
       menuCd: data.menuCd,
       menuNm: data.menuNm,

@@ -8,8 +8,8 @@ import { toastError, toastSuccess } from '@/components';
 import { UserRequestUnLock, UserResponseSelectByLoginId } from '@/generated';
 import { Placeholder } from '@/libs/const';
 import { SubmitHandler, useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { YupSchema } from '@/libs';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { accountUnLockSchema } from './AccountUnLockPop.schema';
 import FormInput from '@/components/form/FormInput';
 import { Label } from '@/components';
 import styles from '@/styles/popup/popup.module.scss';
@@ -30,7 +30,7 @@ export const AccountUnLockPop = ({ data }: Props) => {
     formState: { errors, isValid },
     clearErrors,
   } = useForm<UserRequestUnLock>({
-    resolver: yupResolver(YupSchema.AccountUnLockRequest()), // 완료
+    resolver: zodResolver(accountUnLockSchema()),
     defaultValues: {
       id: data.id,
       loginId: data.loginId,
