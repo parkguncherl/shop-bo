@@ -3,10 +3,9 @@
 import { create, StateCreator } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
-import { ApiResponse, NoticeRequestCreate, NoticeRequestUpdate, PageObject } from '@/generated';
+import { ApiResponse, Notice, NoticeRequestCreate, NoticeRequestUpdate, PageObject } from '@/generated';
 import { AxiosPromise, AxiosRequestConfig } from 'axios';
 import { authApi } from '@/libs';
-import { NoticeResponse } from '@/generated/src/model/notice-response';
 
 // 모달 타입 정의
 type ModalType = 'ADD' | 'MOD' | 'DETAIL';
@@ -24,8 +23,8 @@ export type NoticeRequestPagingFilter = {
 interface NoticeState {
   paging: PageObject;
   setPaging: (pagingInfo: PageObject | undefined) => void;
-  selectedNotice: NoticeResponse | undefined;
-  setSelectedNotice: (notice: NoticeResponse) => void;
+  selectedNotice: Notice | undefined;
+  setSelectedNotice: (notice: Notice) => void;
   modalType: { type: ModalType; active: boolean };
   openModal: (type: ModalType) => void;
   closeModal: (type: ModalType) => void;

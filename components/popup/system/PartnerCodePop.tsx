@@ -15,7 +15,7 @@ import TunedGrid, { TunedGridRef } from '@/components/grid/TunedGrid';
 import { usePausedEventQueue } from '@/customFn/pausedEventsQueue';
 import { usePartnerCodeStore } from '@/stores/usePartnerCodeStore';
 import { useSession } from 'next-auth/react';
-import { PartnerCodeResponseLowerSelect } from '@/generated';
+import { UserCodeResponseLowerSelect } from '@/generated';
 
 interface Props {
   partnerCodeUpper: string;
@@ -27,8 +27,8 @@ interface Props {
 
 export const PartnerCodePop = ({ partnerCodeUpper, activated, title, codeName, onCloseRequestEmerged }: Props) => {
   const session = useSession();
-  const [gridRowData, setGridRowData] = useState<PartnerCodeResponseLowerSelect[] | undefined>();
-  const gridRef = useRef<TunedGridRef<PartnerCodeResponseLowerSelect>>(null);
+  const [gridRowData, setGridRowData] = useState<UserCodeResponseLowerSelect[] | undefined>();
+  const gridRef = useRef<TunedGridRef<UserCodeResponseLowerSelect>>(null);
   const [confirmModal, setConfirmModal] = useState(false);
   const [confirmModal2, setConfirmModal2] = useState(false);
   const queryClient = useQueryClient();
@@ -97,7 +97,7 @@ export const PartnerCodePop = ({ partnerCodeUpper, activated, title, codeName, o
     },
   });
 
-  const [columnDefs] = useState<ColDef<PartnerCodeResponseLowerSelect>[]>([
+  const [columnDefs] = useState<ColDef<UserCodeResponseLowerSelect>[]>([
     {
       headerName: 'No',
       field: 'no',
@@ -192,7 +192,7 @@ export const PartnerCodePop = ({ partnerCodeUpper, activated, title, codeName, o
       if (selectedRows.length > 0) {
         savePartnerCodeMutate({
           //createType: 'NO_CODECD_AUTO_INCREMENT',
-          partnerCodeLowerSelectList: selectedRows,
+          userCodeLowerSelectList: selectedRows,
         });
       } else {
         const focusedCell = gridApi.getFocusedCell();
@@ -203,7 +203,7 @@ export const PartnerCodePop = ({ partnerCodeUpper, activated, title, codeName, o
           if (rowData) {
             savePartnerCodeMutate({
               //createType: 'NO_CODECD_AUTO_INCREMENT',
-              partnerCodeLowerSelectList: [rowData],
+              userCodeLowerSelectList: [rowData],
             });
           }
         } else {
@@ -217,7 +217,7 @@ export const PartnerCodePop = ({ partnerCodeUpper, activated, title, codeName, o
   const addRowPartnerCode = async () => {
     const codeMaxCodeNo = Math.max(...(gridRowData?.map((item) => parseInt(item.codeCd || '0')) ?? [0])) + 1;
     const codeMaxSeqNo = Math.max(...(gridRowData?.map((item) => item.codeOrder || 0) ?? [0])) + 1;
-    const newData: PartnerCodeResponseLowerSelect = {
+    const newData: UserCodeResponseLowerSelect = {
       codeUpper: partnerCodeUpper,
       codeCd: codeMaxCodeNo ? String(codeMaxCodeNo) : '',
       codeOrder: codeMaxSeqNo,
@@ -312,7 +312,7 @@ export const PartnerCodePop = ({ partnerCodeUpper, activated, title, codeName, o
             }}
           />
         </Search>
-        <TunedGrid<PartnerCodeResponseLowerSelect>
+        <TunedGrid<UserCodeResponseLowerSelect>
           ref={gridRef}
           columnDefs={columnDefs}
           rowData={gridRowData}

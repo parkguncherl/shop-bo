@@ -7,15 +7,15 @@ import { StateCreator } from 'zustand';
 import {
   ApiResponse,
   ApiResponseListCodeDropDown,
-  ApiResponseListPartnerCodeDropDown,
-  ApiResponseListPartnerCodeResponseLowerSelect,
+  ApiResponseListUserCodeDropDown,
+  ApiResponseListUserCodeResponseLowerSelect,
   PageObject,
-  PartnerCodeDropDown,
-  PartnerCodeRequestCreate,
-  PartnerCodeRequestDelete,
-  PartnerCodeRequestSoftDelete,
-  PartnerCodeResponseLowerSelect,
-  PartnerCodeResponsePaging,
+  UserCodeDropDown,
+  UserCodeRequestCreate,
+  UserCodeRequestDelete,
+  UserCodeRequestSoftDelete,
+  UserCodeResponseLowerSelect,
+  UserCodeResponsePaging,
 } from '@/generated';
 
 type ModalType = 'PARTNER_CODE_P0001_OPEN' | 'PARTNER_CODE_P0006_OPEN' | 'PARTNER_CODE_OPEN';
@@ -23,28 +23,28 @@ type ModalType = 'PARTNER_CODE_P0001_OPEN' | 'PARTNER_CODE_P0006_OPEN' | 'PARTNE
 interface ModalState {
   type: ModalType;
   active: boolean;
-  stored_temporary?: Partial<PartnerCodeResponsePaging>;
+  stored_temporary?: Partial<UserCodeResponsePaging>;
 }
 
 interface PartnerCodeState {
   modals: ModalState;
-  openModal: (type: ModalType, stored_temp?: Partial<PartnerCodeResponsePaging>) => void;
+  openModal: (type: ModalType, stored_temp?: Partial<UserCodeResponsePaging>) => void;
   closeModal: (type: ModalType) => void;
   paging: PageObject;
   setPaging: (pagingInfo: PageObject | undefined) => void;
-  selectedPartnerCode: PartnerCodeResponseLowerSelect[] | undefined;
-  setSelectedPartnerCode: (code: PartnerCodeResponseLowerSelect[]) => void;
-  updatePartnerCodeItem: (id: number, updateData: PartnerCodeResponseLowerSelect) => void;
-  partnerCodeDropDown: PartnerCodeDropDown | undefined;
+  selectedPartnerCode: UserCodeResponseLowerSelect[] | undefined;
+  setSelectedPartnerCode: (code: UserCodeResponseLowerSelect[]) => void;
+  updatePartnerCodeItem: (id: number, updateData: UserCodeResponseLowerSelect) => void;
+  partnerCodeDropDown: UserCodeDropDown | undefined;
 }
 
 interface PartnerCodeApiState {
   selectDropdownByPartnerCodeUpper: () => AxiosPromise<ApiResponseListCodeDropDown>;
-  savePartnerCode: (codeRequest: PartnerCodeRequestCreate) => AxiosPromise<ApiResponse>;
-  deletePartnerCode: (codeRequest: PartnerCodeRequestDelete) => AxiosPromise<ApiResponse>;
-  updatePartnerCodeToDeletedStatus: (codeRequests: PartnerCodeRequestSoftDelete) => AxiosPromise<ApiResponse>;
-  selectLowerPartnerCodeByCodeUpper: (codeUpper: string, searchKeyWord: string) => AxiosPromise<ApiResponseListPartnerCodeResponseLowerSelect>;
-  selectPartnerCodeDropdown: (codeUpper: string) => AxiosPromise<ApiResponseListPartnerCodeDropDown>; // 코드 콤보용
+  savePartnerCode: (codeRequest: UserCodeRequestCreate) => AxiosPromise<ApiResponse>;
+  deletePartnerCode: (codeRequest: UserCodeRequestDelete) => AxiosPromise<ApiResponse>;
+  updatePartnerCodeToDeletedStatus: (codeRequests: UserCodeRequestSoftDelete) => AxiosPromise<ApiResponse>;
+  selectLowerPartnerCodeByCodeUpper: (codeUpper: string, searchKeyWord: string) => AxiosPromise<ApiResponseListUserCodeResponseLowerSelect>;
+  selectPartnerCodeDropdown: (codeUpper: string) => AxiosPromise<ApiResponseListUserCodeDropDown>; // 코드 콤보용
 }
 
 const initialStateCreator: StateCreator<PartnerCodeState & PartnerCodeApiState, any> = (set, get, api) => {
@@ -107,7 +107,7 @@ const initialStateCreator: StateCreator<PartnerCodeState & PartnerCodeApiState, 
         data: codeRequest,
       });
     },
-    updatePartnerCodeToDeletedStatus: (codeRequests: PartnerCodeRequestSoftDelete) => {
+    updatePartnerCodeToDeletedStatus: (codeRequests: UserCodeRequestSoftDelete) => {
       return authApi.put('/userCode/update-status', codeRequests);
     },
     selectLowerPartnerCodeByCodeUpper: (codeUpper: string, searchKeyWord: string) => {
