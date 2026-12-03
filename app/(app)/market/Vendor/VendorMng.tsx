@@ -4,8 +4,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { CellStyle, ColDef } from 'ag-grid-community';
 import { Search, Table, TableHeader, Title } from '@/components';
 import { toastError, toastSuccess } from '@/components';
-import { useCommonStore, useVendorStore } from '@/stores';
-import type { VendorFilter } from '@/stores';
+import { useCommonStore, usePartnerVendorStore } from '@/stores';
+import type { PartnerVendorFilter } from '@/stores';
 import { defaultColDef, GridSetting } from '@/libs/ag-grid';
 import { useAgGridApi } from '@/hooks';
 import CustomNoRowsOverlay from '@/components/CustomNoRowsOverlay';
@@ -27,18 +27,18 @@ const VendorMng = () => {
   const getFileUrls = useCommonStore((s) => s.getFileUrls);
 
   // 스토어 값은 각각 개별 셀렉터로 분리하여 사용 (zustand v5)
-  const filters = useVendorStore((s) => s.filters);
-  const setFilters = useVendorStore((s) => s.setFilters);
-  const resetFilters = useVendorStore((s) => s.resetFilters);
-  const selectedVendor = useVendorStore((s) => s.selectedVendor);
-  const setSelectedVendor = useVendorStore((s) => s.setSelectedVendor);
-  const addOpen = useVendorStore((s) => s.addOpen);
-  const delOpen = useVendorStore((s) => s.delOpen);
-  const setAddOpen = useVendorStore((s) => s.setAddOpen);
-  const setDelOpen = useVendorStore((s) => s.setDelOpen);
-  const fetchVendors = useVendorStore((s) => s.fetchVendors);
-  const fetchVendorProducts = useVendorStore((s) => s.fetchVendorProducts);
-  const deleteVendor = useVendorStore((s) => s.deleteVendor);
+  const filters = usePartnerVendorStore((s) => s.filters);
+  const setFilters = usePartnerVendorStore((s) => s.setFilters);
+  const resetFilters = usePartnerVendorStore((s) => s.resetFilters);
+  const selectedVendor = usePartnerVendorStore((s) => s.selectedVendor);
+  const setSelectedVendor = usePartnerVendorStore((s) => s.setSelectedVendor);
+  const addOpen = usePartnerVendorStore((s) => s.addOpen);
+  const delOpen = usePartnerVendorStore((s) => s.delOpen);
+  const setAddOpen = usePartnerVendorStore((s) => s.setAddOpen);
+  const setDelOpen = usePartnerVendorStore((s) => s.setDelOpen);
+  const fetchVendors = usePartnerVendorStore((s) => s.fetchVendors);
+  const fetchVendorProducts = usePartnerVendorStore((s) => s.fetchVendorProducts);
+  const deleteVendor = usePartnerVendorStore((s) => s.deleteVendor);
 
   const [rowData, setRowData] = useState<VendorMngResponseVendorPagingInfo[]>([]);
   const [modOpen, setModOpen] = useState(false); // 수정 팝업
@@ -391,7 +391,7 @@ const VendorMng = () => {
           name="vendorNm"
           placeholder="명칭을 입력하세요"
           value={filters.vendorNm}
-          onChange={(name, value) => setFilters(name as keyof VendorFilter, value as string)}
+          onChange={(name, value) => setFilters(name as keyof PartnerVendorFilter, value as string)}
           onEnter={() => refetch()}
         />
         <Search.Input
@@ -399,7 +399,7 @@ const VendorMng = () => {
           name="phoneNo"
           placeholder="연락처를 입력하세요"
           value={filters.phoneNo}
-          onChange={(name, value) => setFilters(name as keyof VendorFilter, value as string)}
+          onChange={(name, value) => setFilters(name as keyof PartnerVendorFilter, value as string)}
           onEnter={() => refetch()}
         />
       </Search>

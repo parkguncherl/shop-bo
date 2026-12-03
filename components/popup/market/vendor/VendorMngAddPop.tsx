@@ -10,7 +10,7 @@ import PopupFormGroup from '@/components/popup/content/PopupFormGroup';
 import PopupFormType from '@/components/popup/content/PopupFormType';
 import FormInput from '@/components/form/FormInput';
 import { toastError, toastSuccess } from '@/components/ToastMessage';
-import { useVendorStore } from '@/stores';
+import { usePartnerVendorStore } from '@/stores';
 
 interface Props {
   open: boolean;
@@ -32,7 +32,7 @@ interface FormFields {
 const DEFAULTS: FormFields = { vendorNm: '', location: '', phoneNo: '', phoneNo2: '', kakaoId: '', kakaoStoryId: '', instaId: '', etcInfo: '' };
 
 const VendorMngAddPop = ({ open, onClose, onSuccess }: Props) => {
-  const createVendor = useVendorStore((s) => s.createVendor);
+  const createVendor = usePartnerVendorStore((s) => s.createVendor);
   const { control, handleSubmit, reset } = useForm<FormFields>({ defaultValues: DEFAULTS });
 
   useEffect(() => {

@@ -1,8 +1,9 @@
 // customHook/useVendorList.ts
 import { useQuery } from '@tanstack/react-query';
-import { authApi } from '@/libs';
+import { usePartnerVendorStore } from '@/stores';
 import { toastError } from '@/components';
 import { DropDownOption } from '@/types/DropDownOptions';
+import type { PartnerVendor } from '@/generated';
 
 /** useVendorList 훅 파라미터 */
 interface UseVendorListParams {
@@ -25,9 +26,11 @@ interface UseVendorListParams {
  * value 는 협력업체 PK(id) 를 사용한다. (TB_PRODUCT.VENDOR_ID 가 id(PK) 를 저장)
  */
 export const useVendorList = ({ enabled = true, staleTime, refetchOnMount }: UseVendorListParams = {}) => {
+  const fetchVendorDropdown = usePartnerVendorStore((s) => s.fetchVendorDropdown);
+
   return useQuery({
     queryKey: ['/partnerVendorMng/dropdown'],
-    queryFn: () => authApi.get('/partnerVendorMng/dropdown'),
+    queryFn: () => fetchVendorDropdown(),
     select: (response) => {
       const { resultCode, body, resultMessage } = response.data;
 
@@ -37,7 +40,7 @@ export const useVendorList = ({ enabled = true, staleTime, refetchOnMount }: Use
       }
 
       return body.map(
-        (item: any) =>
+        (item: PartnerVendor) =>
           ({
             key: item.id,
             value: item.id,

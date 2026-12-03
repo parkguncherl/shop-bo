@@ -10,7 +10,7 @@ import PopupFormGroup from '@/components/popup/content/PopupFormGroup';
 import PopupFormType from '@/components/popup/content/PopupFormType';
 import FormInput from '@/components/form/FormInput';
 import { toastError, toastSuccess } from '@/components/ToastMessage';
-import { useVendorStore } from '@/stores';
+import { usePartnerVendorStore } from '@/stores';
 import { VendorMngResponseVendorPagingInfo } from '@/generated';
 
 interface Props {
@@ -32,7 +32,7 @@ interface FormFields {
 }
 
 const VendorMngModPop = ({ open, item, onClose, onSuccess }: Props) => {
-  const updateVendor = useVendorStore((s) => s.updateVendor);
+  const updateVendor = usePartnerVendorStore((s) => s.updateVendor);
   const { control, handleSubmit, reset } = useForm<FormFields>({
     defaultValues: { vendorNm: '', location: '', phoneNo: '', phoneNo2: '', kakaoId: '', kakaoStoryId: '', instaId: '', etcInfo: '' },
   });
@@ -45,8 +45,8 @@ const VendorMngModPop = ({ open, item, onClose, onSuccess }: Props) => {
       phoneNo: item.phoneNo ?? '',
       phoneNo2: item.phoneNo2 ?? '',
       kakaoId: item.kakaoId ?? '',
-      kakaoStoryId: (item as any).kakaoStoryId ?? '',
-      instaId: (item as any).instaId ?? '',
+      kakaoStoryId: item.kakaoStoryId ?? '',
+      instaId: item.instaId ?? '',
       etcInfo: item.etcInfo ?? '',
     });
   }, [open, item]);
