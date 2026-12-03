@@ -12,7 +12,7 @@ import {
 import { CellClickedEvent, CellStyle, ColDef, ICellEditorParams, ICellRendererParams } from 'ag-grid-community';
 import { TableHeader, toastError } from '@/components';
 import { useCommonStore } from '@/stores';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { defaultColDef, GridSetting } from '@/libs/ag-grid';
 import { useAgGridApi } from '@/hooks';
 import { authApi } from '@/libs';
@@ -30,6 +30,7 @@ import { usePartnerList } from '@/customHook/usePartnerList';
 import { ConfirmModal } from '@/components/ConfirmModal';
 import ImageZoomPop from '@/components/popup/common/ImageZoomPop';
 import ImgEditPop, { ImgPropsOnEditPop } from '@/components/popup/common/ImgEditPop';
+import VendorMngAddPop from '@/components/popup/market/vendor/VendorMngAddPop';
 
 type targetedFileTypes = 'rep' | 'detail' | 'size' | 'etc';
 
@@ -55,6 +56,7 @@ const ProductMng = () => {
   /** Grid Api */
   const { onGridReady } = useAgGridApi();
   const gridRef = useRef<TunedGridRef<ProductInfoWithImg>>(null);
+  const queryClient = useQueryClient();
   /** 공통 스토어 - State */
   const upMenuNm = useCommonStore((s) => s.upMenuNm);
   const menuNm = useCommonStore((s) => s.menuNm);
@@ -716,6 +718,14 @@ const ProductMng = () => {
                   >
                     {`색상/사이즈`}
                   </button>
+                  <button
+                    className={`btn btn_primary`}
+                    onClick={() => {
+                      openModal('VENDOR_ADD');
+                    }}
+                  >
+                    {`협력업체 등록`}
+                  </button>
                 </div>
               </div>
             </div>
@@ -839,6 +849,19 @@ const ProductMng = () => {
           onDetFiltersReset();
         }}
         //productInfo={modals.type == 'PROD_DET_INFO_ADD' ? selectedRowsData : undefined} todo
+      />
+      <VendorMngAddPop
+        open={modals.active && modals.type == 'VENDOR_ADD'}
+        onClose={() => {
+          closeModal(modals.type);
+        }}
+        onSuccess={async () => {
+          closeModal(modals.type);
+          // 상품 등록/수정 팝업은 open prop 으로만 토글되고 항상 마운트된 상태라
+          // useVendorList 가 재조회되지 않는다. 드롭다운 쿼리를 무효화해
+          // 새로 등록한 협력업체를 즉시 선택할 수 있게 한다.
+          await queryClient.invalidateQueries({ queryKey: ['/partnerVendorMng/dropdown'] });
+        }}
       />
       <ProductModPop
         open={modals.active && modals.type == 'PROD_MOD'}
