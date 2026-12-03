@@ -1,15 +1,20 @@
 import * as z from 'zod';
 import type { ProductContentFields } from './ProductContentPop';
 
+/**
+ * NOTE: z.object() 는 스키마에 선언되지 않은 키를 결과에서 제거한다(yup 은 유지).
+ * 폼에는 있으나 검증 대상이 아닌 값(id 등)이 제출 시 사라지므로 looseObject 를 사용한다.
+ */
+
 /** 상품 콘텐츠 검증 스키마 */
 export const productContentsSchema = (): z.ZodType<ProductContentFields, ProductContentFields> =>
-  z.object({
+  z.looseObject({
     title: z.string({ error: '제목은 반드시 입력하셔야 합니다.' }).min(1, '제목은 반드시 입력하셔야 합니다.'),
     content: z
       .array(
-        z.object({
+        z.looseObject({
           id: z.number(),
-          partialContent: z.string().optional(),
+          partialContent: z.string().nullish(),
           // 값이 비어 있으면 미입력으로 보고, 채워져 있으면 리소스 URL 을 필수로 본다.
           fileInfo: z.any().superRefine((value, ctx) => {
             if (!value || Object.keys(value).length === 0) return;

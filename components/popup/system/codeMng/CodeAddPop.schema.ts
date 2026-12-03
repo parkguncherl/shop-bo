@@ -1,9 +1,14 @@
 import * as z from 'zod';
 import type { CodeRequestCreateFields } from './CodeAddPop';
 
+/**
+ * NOTE: z.object() 는 스키마에 선언되지 않은 키를 결과에서 제거한다(yup 은 유지).
+ * 폼에는 있으나 검증 대상이 아닌 값(id 등)이 제출 시 사라지므로 looseObject 를 사용한다.
+ */
+
 /** 코드 등록 요청 검증 스키마 */
 export const codeAddSchema = (): z.ZodType<CodeRequestCreateFields, CodeRequestCreateFields> =>
-  z.object({
+  z.looseObject({
     codeUpper: z.string({ error: '상위코드명을 입력하세요.' }).min(1, '상위코드명을 입력하세요.').max(25, '25자 이내로 입력하세요.'),
     codeCd: z.string({ error: '코드를 입력하세요.' }).min(1, '코드를 입력하세요.').max(20, '20자 이내로 입력하세요.'),
     codeNm: z.string({ error: '이름을 입력하세요.' }).min(1, '이름을 입력하세요.').max(300, '300자 이내로 입력하세요.'),

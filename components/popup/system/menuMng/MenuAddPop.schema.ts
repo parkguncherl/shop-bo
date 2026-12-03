@@ -1,6 +1,11 @@
 import * as z from 'zod';
 import type { MenuRequestCreate } from '@/generated';
 
+/**
+ * NOTE: z.object() 는 스키마에 선언되지 않은 키를 결과에서 제거한다(yup 은 유지).
+ * 폼에는 있으나 검증 대상이 아닌 값(id 등)이 제출 시 사라지므로 looseObject 를 사용한다.
+ */
+
 export interface MenuSchemaParams {
   menuCd?: string;
   upMenuCd?: string;
@@ -14,7 +19,7 @@ export const menuAddSchema = (params: MenuSchemaParams): z.ZodType<MenuRequestCr
   const codeLenMsg = isTop ? '코드는 2자리의 대문자로 입력하세요.' : '코드는 2~4자리로 입력하세요.';
   const uriRequiredMsg = isTop || params.menuCd === params.upMenuCd ? 'ICO를 입력하세요.' : 'URI를 입력하세요.';
 
-  return z.object({
+  return z.looseObject({
     menuCd: z
       .string({ error: '코드를 입력하세요.' })
       .min(1, '코드를 입력하세요.')

@@ -1,9 +1,14 @@
 import * as z from 'zod';
 import type { ProductMngRequestInsertProductDet } from '@/generated';
 
+/**
+ * NOTE: z.object() 는 스키마에 선언되지 않은 키를 결과에서 제거한다(yup 은 유지).
+ * 폼에는 있으나 검증 대상이 아닌 값(id 등)이 제출 시 사라지므로 looseObject 를 사용한다.
+ */
+
 /** 상품상세 등록 요청 검증 스키마 */
 export const productDetInfoSchema = (): z.ZodType<ProductMngRequestInsertProductDet, ProductMngRequestInsertProductDet> =>
-  z.object({
+  z.looseObject({
     productDetSize: z.string({ error: '(상품상세)사이즈는 필수값입니다!' }).min(1, '(상품상세)사이즈는 필수값입니다!'),
     productDetColor: z.string({ error: '(상품상세)컬러는 필수값입니다!' }).min(1, '(상품상세)컬러는 필수값입니다!'),
     skuDiscountRate: z.preprocess(
@@ -15,5 +20,5 @@ export const productDetInfoSchema = (): z.ZodType<ProductMngRequestInsertProduct
       }),
     ),
     sleepYn: z.string({ error: '휴면 여부는 필수값입니다!' }).min(1, '휴면 여부는 필수값입니다!'),
-    productDetCntn: z.string().optional(),
+    productDetCntn: z.string().nullish(),
   }) as unknown as z.ZodType<ProductMngRequestInsertProductDet, ProductMngRequestInsertProductDet>;
